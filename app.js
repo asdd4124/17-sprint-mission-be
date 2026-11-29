@@ -1,7 +1,6 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import dbConnect from "./config/dbConnect.js";
 import NotFoundError from "./exceptions/NotFoundError.js";
 import errorHandler from "./middlewares/errorHandler.js";
 import productRouter from "./routes/productRouter.js";
@@ -14,9 +13,6 @@ app.use(cors({ origin: process.env.CORS_ORIGIN.split(",") }));
 
 // 요청 body의 JSON을 req.body 객체로 변환
 app.use(express.json());
-
-// MongoDB 연결
-dbConnect();
 
 // 서버 동작 확인 (GET /)
 app.get("/", (req, res) => {
