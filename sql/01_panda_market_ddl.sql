@@ -53,9 +53,9 @@ CREATE TABLE comments (
 );
 
 -- 인덱스
--- - 목록 최신순 정렬용 (ORDER BY created_at DESC)
-CREATE INDEX products_created_at_idx ON products (created_at);
-CREATE INDEX articles_created_at_idx ON articles (created_at);
+-- - 목록 최신순 정렬용 (ORDER BY created_at DESC, id DESC → 같은 시간이면 id 순서)
+CREATE INDEX products_created_at_id_idx ON products (created_at, id);
+CREATE INDEX articles_created_at_id_idx ON articles (created_at, id);
 -- - 댓글 커서 페이지네이션용 (WHERE product_id = ? AND id < 커서 ORDER BY id DESC)
 CREATE INDEX comments_product_id_id_idx ON comments (product_id, id);
 CREATE INDEX comments_article_id_id_idx ON comments (article_id, id);

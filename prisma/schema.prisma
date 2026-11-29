@@ -25,7 +25,7 @@ model Product {
 
   comments Comment[]
 
-  @@index([createdAt])
+  @@index([createdAt, id])
   @@map("products")
 }
 
@@ -39,7 +39,7 @@ model Article {
 
   comments Comment[]
 
-  @@index([createdAt])
+  @@index([createdAt, id])
   @@map("articles")
 }
 
