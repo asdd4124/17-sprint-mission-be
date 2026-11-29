@@ -3,7 +3,7 @@ import { containsKeyword, ORDER_BY } from "../utils/prismaQuery.js";
 
 // 상품 DB 조회·저장 (Prisma 호출은 이 파일에서만)
 
-// 응답에 담을 필드
+// 응답에 담을 필드 (생성·수정 응답도 상세 조회와 같은 모양)
 const LIST_SELECT = { id: true, name: true, price: true, createdAt: true };
 const DETAIL_SELECT = { ...LIST_SELECT, description: true, tags: true };
 
@@ -30,11 +30,15 @@ export function findById(id) {
 }
 
 export function create(data) {
-  return prisma.product.create({ data });
+  return prisma.product.create({ data, select: DETAIL_SELECT });
 }
 
 export function update(id, data) {
-  return prisma.product.update({ where: { id }, data });
+  return prisma.product.update({
+    where: { id },
+    data,
+    select: DETAIL_SELECT,
+  });
 }
 
 export function remove(id) {

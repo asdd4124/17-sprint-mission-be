@@ -3,7 +3,7 @@ import { containsKeyword, ORDER_BY } from "../utils/prismaQuery.js";
 
 // 게시글 DB 조회·저장 (Prisma 호출은 이 파일에서만)
 
-// 응답에 담을 필드 (목록·상세 공통)
+// 응답에 담을 필드 (목록·상세·생성·수정 공통)
 const ARTICLE_SELECT = {
   id: true,
   title: true,
@@ -33,11 +33,15 @@ export function findById(id) {
 }
 
 export function create(data) {
-  return prisma.article.create({ data });
+  return prisma.article.create({ data, select: ARTICLE_SELECT });
 }
 
 export function update(id, data) {
-  return prisma.article.update({ where: { id }, data });
+  return prisma.article.update({
+    where: { id },
+    data,
+    select: ARTICLE_SELECT,
+  });
 }
 
 export function remove(id) {
