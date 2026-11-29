@@ -3,6 +3,7 @@ import express from "express";
 import cors from "cors";
 import NotFoundError from "./exceptions/NotFoundError.js";
 import errorHandler from "./middlewares/errorHandler.js";
+import articleRouter from "./routes/articleRouter.js";
 import productRouter from "./routes/productRouter.js";
 
 const app = express();
@@ -21,6 +22,9 @@ app.get("/", (req, res) => {
 
 // 상품 API (/products)
 app.use("/products", productRouter);
+
+// 게시글 API (/articles)
+app.use("/articles", articleRouter);
 
 // 없는 주소 → 404
 app.use((req, res) => {
