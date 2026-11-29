@@ -18,6 +18,18 @@ export function findList({ parent, cursor, take }) {
   });
 }
 
+export function findById(id) {
+  return prisma.comment.findUnique({ where: { id }, select: COMMENT_SELECT });
+}
+
 export function create(data) {
   return prisma.comment.create({ data, select: COMMENT_SELECT });
+}
+
+export function update(id, data) {
+  return prisma.comment.update({ where: { id }, data, select: COMMENT_SELECT });
+}
+
+export function remove(id) {
+  return prisma.comment.delete({ where: { id } });
 }

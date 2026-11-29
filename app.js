@@ -4,6 +4,7 @@ import cors from "cors";
 import NotFoundError from "./exceptions/NotFoundError.js";
 import errorHandler from "./middlewares/errorHandler.js";
 import articleRouter from "./routes/articleRouter.js";
+import commentRouter from "./routes/commentRouter.js";
 import productRouter from "./routes/productRouter.js";
 
 const app = express();
@@ -25,6 +26,9 @@ app.use("/products", productRouter);
 
 // 게시글 API (/articles)
 app.use("/articles", articleRouter);
+
+// 댓글 수정·삭제 API (/comments)
+app.use("/comments", commentRouter);
 
 // 없는 주소 → 404
 app.use((req, res) => {
