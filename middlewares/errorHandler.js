@@ -1,6 +1,5 @@
 import { StructError } from "superstruct";
 import { Prisma } from "../generated/prisma/client.ts";
-import BadRequestError from "../exceptions/BadRequestError.js";
 import NotFoundError from "../exceptions/NotFoundError.js";
 
 // Prisma 에러 중 400으로 응답할 코드 (검사를 통과했지만 DB가 받지 못하는 값)
@@ -14,8 +13,8 @@ const PRISMA_NOT_FOUND_CODES = ["P2025", "P2003"];
 
 // 에러 종류 → 상태 코드 + JSON 응답 (인자 4개여야 에러 처리용으로 인식)
 function errorHandler(error, req, res, next) {
-  // 400: 잘못된 값 · 형식 검사 실패
-  if (error instanceof BadRequestError || error instanceof StructError) {
+  // 400: 형식 검사 실패
+  if (error instanceof StructError) {
     return res.status(400).json({ message: error.message });
   }
   if (
