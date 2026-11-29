@@ -80,14 +80,14 @@ npm run dev
 
 ## 멘토님 피드백 반영 (미션 5)
 
-[미션 5 PR](https://github.com/codeit-sprint-fullstack/17-sprint-mission-be/pull/5)에서 받은 리뷰를 반영했습니다.
+미션 5 [백엔드 PR #5](https://github.com/codeit-sprint-fullstack/17-sprint-mission-be/pull/5)와 [프론트엔드 PR #66](https://github.com/codeit-sprint-fullstack/17-sprint-mission-fe/pull/66)에서 받은 리뷰 중 백엔드 내용을 반영했습니다.
 
 | 피드백                                   | 반영 내용                                                                                                            |
 | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | 라우터를 controller·service·repository로 | 역할별로 나눔 (router 주소 연결 → controller 값 검사·응답 → service 비즈니스 로직 → repository DB 조회)              |
 | CORS는 프론트엔드 주소만 허용            | `.env`의 `CORS_ORIGIN`에 적은 주소만 허용                                                                            |
 | 핸들러 안의 함수를 밖으로                | `isPositiveInteger`는 `structs/common.js`의 쿼리 검사 규칙으로, 검색어 특수문자 처리는 `utils/prismaQuery.js`로 분리 |
-| 가격은 프론트처럼 정수만                 | `price`를 `integer()`로 검사 (DB도 `INTEGER` + `CHECK (price >= 0)`)                                                 |
+| (PR #66) 가격은 프론트처럼 정수만        | `price`를 `integer()`로 검사 (DB도 `INTEGER` + `CHECK (price >= 0)`)                                                 |
 
 ## 데이터베이스 설계
 
