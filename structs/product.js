@@ -1,7 +1,7 @@
 import {
   array,
+  integer,
   min,
-  number,
   object,
   optional,
   partial,
@@ -13,7 +13,7 @@ import {
 export const CreateProduct = object({
   name: size(string(), 1, 10),
   description: size(string(), 10, 100),
-  price: min(number(), 0),
+  price: min(integer(), 0), // 0 이상의 정수 (프론트와 같은 기준)
   tags: optional(array(size(string(), 1, 5))),
 });
 
