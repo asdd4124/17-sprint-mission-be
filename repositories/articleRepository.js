@@ -31,3 +31,15 @@ export function count(keyword) {
 export function findById(id) {
   return prisma.article.findUnique({ where: { id }, select: ARTICLE_SELECT });
 }
+
+export function create(data) {
+  return prisma.article.create({ data });
+}
+
+export function update(id, data) {
+  return prisma.article.update({ where: { id }, data });
+}
+
+export function remove(id) {
+  return prisma.article.delete({ where: { id } });
+}

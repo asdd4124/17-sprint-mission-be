@@ -27,3 +27,17 @@ export async function getArticle(id) {
   }
   return article;
 }
+
+export function createArticle(data) {
+  return articleRepository.create(data);
+}
+
+export async function updateArticle(id, data) {
+  await getArticle(id); // 없으면 404
+  return articleRepository.update(id, data);
+}
+
+export async function deleteArticle(id) {
+  await getArticle(id); // 없으면 404 (달린 댓글은 DB가 함께 삭제 : ON DELETE CASCADE)
+  await articleRepository.remove(id);
+}
