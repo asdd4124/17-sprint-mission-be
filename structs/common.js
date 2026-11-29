@@ -4,6 +4,7 @@ import {
   enums,
   integer,
   optional,
+  pattern,
   size,
   string,
   type,
@@ -14,11 +15,11 @@ import {
 // - 값이 없으면 기본값 사용 (defaulted)
 // - type : 정해진 키 외의 쿼리가 와도 400으로 막지 않음
 
-const MAX_INTEGER = 2147483647; // PostgreSQL INTEGER 최대값 (넘으면 DB 오류 → 500)
+export const MAX_INTEGER = 2147483647; // PostgreSQL INTEGER 최대값 (넘으면 DB 오류 → 500)
 const MAX_PAGE_SIZE = 50; // 한 번에 너무 많이 조회하지 않도록 제한
 
-// 문자열 → 정수 ("abc", "1.5"는 정수가 아니라서 400)
-const IntegerString = coerce(integer(), string(), Number);
+// 숫자로만 된 문자열 → 정수 ("abc", "1.5", "0x2", "1e1"은 바꾸지 않아서 400)
+const IntegerString = coerce(integer(), pattern(string(), /^\d+$/), Number);
 
 // 주소의 id (1 이상의 정수)
 export const Id = size(IntegerString, 1, MAX_INTEGER);
