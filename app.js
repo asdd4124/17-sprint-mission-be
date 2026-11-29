@@ -9,8 +9,8 @@ import productRouter from "./routes/productRouter.js";
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// 다른 주소(프론트엔드)에서 오는 요청 허용
-app.use(cors());
+// 프론트엔드 주소에서 오는 요청만 허용 (주소 목록은 .env의 CORS_ORIGIN)
+app.use(cors({ origin: process.env.CORS_ORIGIN.split(",") }));
 
 // 요청 body의 JSON을 req.body 객체로 변환
 app.use(express.json());
