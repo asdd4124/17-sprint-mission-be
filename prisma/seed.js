@@ -1,7 +1,8 @@
+import "dotenv/config";
 import prisma from "../config/prisma.js";
 import { ARTICLES, COMMENTS, PRODUCTS } from "./mock.js";
 
-// 데이터베이스 시딩 (npm run seed → prisma db seed → node prisma/seed.js)
+// 데이터베이스 시딩 (npm run seed 또는 node prisma/seed.js)
 // - 서버 실행(npm run dev)과 분리 : 개발 중 넣은 데이터가 서버를 켤 때마다 지워지지 않도록
 // - 여러 번 실행해도 결과가 같도록, 기존 데이터를 비우고 id를 1부터 다시 시작
 
