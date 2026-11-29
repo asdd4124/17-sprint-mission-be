@@ -7,6 +7,15 @@ import articleRouter from "./routes/articleRouter.js";
 import commentRouter from "./routes/commentRouter.js";
 import productRouter from "./routes/productRouter.js";
 
+// 꼭 필요한 환경 변수가 없으면 서버를 켜지 않음 (설정을 빠뜨린 채 실행·배포되는 것을 막기 위해)
+const REQUIRED_ENV = ["CORS_ORIGIN", "DATABASE_URL"];
+const missingEnv = REQUIRED_ENV.filter((name) => !process.env[name]);
+if (missingEnv.length > 0) {
+  throw new Error(
+    `환경 변수가 없습니다: ${missingEnv.join(", ")} (.env.example 참고)`,
+  );
+}
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
