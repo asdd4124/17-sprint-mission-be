@@ -21,3 +21,19 @@ export async function createProductComment(req, res) {
   const comment = await commentService.createProductComment(productId, data);
   res.status(201).json(comment);
 }
+
+// 3. 게시글 댓글 목록 조회 (GET /articles/{articleId}/comments)
+export async function getArticleCommentList(req, res) {
+  const articleId = create(req.params.articleId, Id);
+  const query = create(req.query, CursorQuery);
+  const result = await commentService.getArticleCommentList(articleId, query);
+  res.json(result);
+}
+
+// 4. 게시글 댓글 등록 (POST /articles/{articleId}/comments)
+export async function createArticleComment(req, res) {
+  const articleId = create(req.params.articleId, Id);
+  const data = create(req.body, CreateComment);
+  const comment = await commentService.createArticleComment(articleId, data);
+  res.status(201).json(comment);
+}

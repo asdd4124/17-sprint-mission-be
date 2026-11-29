@@ -1,4 +1,5 @@
 import * as commentRepository from "../repositories/commentRepository.js";
+import * as articleService from "./articleService.js";
 import * as productService from "./productService.js";
 
 // 댓글 비즈니스 로직 (커서 계산, 없는 상품·게시글·댓글 확인)
@@ -26,4 +27,15 @@ export async function getProductCommentList(productId, query) {
 export async function createProductComment(productId, data) {
   await productService.getProduct(productId); // 없는 상품이면 404
   return commentRepository.create({ ...data, productId });
+}
+
+// 게시글 댓글
+export async function getArticleCommentList(articleId, query) {
+  await articleService.getArticle(articleId); // 없는 게시글이면 404
+  return getCommentList({ articleId }, query);
+}
+
+export async function createArticleComment(articleId, data) {
+  await articleService.getArticle(articleId); // 없는 게시글이면 404
+  return commentRepository.create({ ...data, articleId });
 }
